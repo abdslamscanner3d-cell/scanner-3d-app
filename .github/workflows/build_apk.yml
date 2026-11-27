@@ -63,6 +63,4 @@ jobs:
         with:
           name: scanner-3d-apk
           path: build/app/outputs/flutter-apk/app-release.apk 
-        with:
-          name: scanner-3d-apk
-          path: build/app/outputs/flutter-apk/app-release.apk 
+       

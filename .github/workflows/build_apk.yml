@@ -23,7 +23,8 @@ jobs:
 
       - name: Install dependencies
         run: flutter pub get
-
+       - name: Create Android platform files if missing
+        run: flutter create --platforms=android . 
       - name: Build APK
         run: flutter build apk --release
 

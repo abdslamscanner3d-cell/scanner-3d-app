@@ -7,7 +7,8 @@ on:
       - main
 jobs:
   build: 
-  runs-on: ubuntu-latest 
+  runs-on: ubuntu-latest
+  
  steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -23,12 +24,10 @@ jobs:
         run: flutter pub get
       - name: Create Android platform files if missing
        run: flutter create --platforms=android .
-       
       - name: Build APK
        run: flutter build apk --release
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
-        
         with:
           name: scanner-3d-apk
         path: build/app/outputs/flutter-apk/app-release.apk

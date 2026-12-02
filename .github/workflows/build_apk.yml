@@ -1,34 +1,36 @@
 name: Build Flutter APK
-on:
 
+on:
   workflow_dispatch:
   push:
     branches:
-         - main
-         
-  jobs:
+      - main
+
+jobs:
   build:
-  runs-on: ubuntu-latest 
- steps:
+    runs-on: ubuntu-latest
+    steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
       - name: Set up Flutter
-        uses: subosito/flutter-action@v2 
-      with:
-      
+        uses: subosito/flutter-action@v2
+        with:
           flutter-version: '3.24.0'
           channel: 'stable'
           cache: true
 
       - name: Install dependencies
         run: flutter pub get
+
       - name: Create Android platform files if missing
         run: flutter create --platforms=android .
+
       - name: Build APK
         run: flutter build apk --release
+
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
-        
         with:
-          name: scanner-3d-apk
-        path: build/app/outputs/flutter-apk/app-release.apk
+          name: release-apk
+          path: build/app/outputs/flutter-apk/app-release.apk 

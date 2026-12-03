@@ -24,7 +24,7 @@ jobs:
         run: flutter pub get
 
       - name: Create Android platform files if missing
-        run: flutter create --platforms=android --project-nome scaner_4d_app .
+        run: flutter create --platforms=android --project-name scaner_4d_app .
 
       - name: Build APK
         run: flutter build apk --release
